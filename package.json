@@ -1,0 +1,56 @@
+{
+  "name": "@animesh0764/pg-rate-limit",
+  "version": "0.1.0",
+  "description": "Postgres-powered rate limiting without Redis — works with Express, Fastify, Next.js, Hono",
+  "keywords": [
+    "rate-limit",
+    "rate-limiting",
+    "postgresql",
+    "postgres",
+    "express",
+    "fastify",
+    "nextjs",
+    "hono",
+    "middleware",
+    "no-redis"
+  ],
+  "author": "Animesh Singh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Animesh0764/pg-rate-limit-npm-package.git"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "pg": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "pg": "^8.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^2.0.0"
+  }
+}
